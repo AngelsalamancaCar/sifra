@@ -1,0 +1,73 @@
+{{define "content"}}
+<h1>{{t .TitleKey}}</h1>
+
+<div class="month-nav">
+  <a href="/?mes={{.PrevMonth}}">{{t "gastos.month.prev"}}</a>
+  <form method="get" action="/" class="inline-form">
+    <input type="month" name="mes" value="{{.Month}}">
+    <button type="submit">{{t "gastos.month.go"}}</button>
+  </form>
+  <a href="/?mes={{.NextMonth}}">{{t "gastos.month.next"}}</a>
+</div>
+
+<div class="cards">
+  <div class="card">
+    <div class="card-label">{{t "dashboard.field.ingreso_total"}}</div>
+    <div class="card-value">{{.IngresoTotalDisplay}}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">{{t "dashboard.field.comprometido"}}</div>
+    <div class="card-value">{{.ComprometidoDisplay}}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">{{t "dashboard.field.libre"}}</div>
+    <div class="card-value {{if lt .LibreValue 0}}over-budget{{end}}">{{.LibreDisplay}}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">{{t "dashboard.field.carga_deuda"}}</div>
+    <div class="card-value">{{.CargaDeudaDisplay}}</div>
+    <div class="card-sub">{{.CargaDeudaPercentDisplay}} {{t "dashboard.field.del_ingreso"}}</div>
+  </div>
+</div>
+
+<h2>{{t "dashboard.section.buckets"}}</h2>
+<div class="bucket-bars">
+  {{range .Buckets}}
+  <div class="bucket-row">
+    <div class="bucket-label">{{t .LabelKey}}</div>
+    <svg class="bucket-svg" viewBox="0 0 200 24" preserveAspectRatio="none">
+      <rect x="0" y="4" width="200" height="16" class="bucket-track"></rect>
+      <rect x="0" y="4" width="{{.BarWidth}}" height="16" class="{{if .OverTarget}}bucket-fill-over{{else}}bucket-fill{{end}}"></rect>
+      <line x1="{{.TickX}}" y1="0" x2="{{.TickX}}" y2="24" class="bucket-tick"></line>
+    </svg>
+    <div class="bucket-values">{{.ActualPercentDisplay}} <span class="placeholder">/ {{t "dashboard.field.meta"}} {{.TargetPercentDisplay}}</span></div>
+  </div>
+  {{end}}
+</div>
+
+<h2>{{t "dashboard.section.categorias"}}</h2>
+{{if .Categories}}
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>{{t "gastos.field.categoria"}}</th>
+      <th>{{t "presupuesto.field.planeado"}}</th>
+      <th>{{t "dashboard.field.gastado"}}</th>
+      <th>{{t "dashboard.field.restante"}}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{range .Categories}}
+    <tr class="{{if .OverBudget}}over-budget{{end}}">
+      <td>{{.CategoryName}}</td>
+      <td>{{.PlannedDisplay}}</td>
+      <td>{{.GastadoDisplay}}</td>
+      <td>{{.RestanteDisplay}}</td>
+    </tr>
+    {{end}}
+  </tbody>
+</table>
+{{else}}
+<p class="placeholder">{{t "presupuesto.empty"}}</p>
+{{end}}
+{{end}}

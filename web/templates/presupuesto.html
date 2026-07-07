@@ -1,0 +1,65 @@
+{{define "content"}}
+<h1>{{t .TitleKey}}</h1>
+
+<div class="month-nav">
+  <a href="/presupuesto?mes={{.PrevMonth}}">{{t "gastos.month.prev"}}</a>
+  <form method="get" action="/presupuesto" class="inline-form">
+    <input type="month" name="mes" value="{{.Month}}">
+    <button type="submit">{{t "gastos.month.go"}}</button>
+  </form>
+  <a href="/presupuesto?mes={{.NextMonth}}">{{t "gastos.month.next"}}</a>
+</div>
+
+<div class="cards">
+  <div class="card">
+    <div class="card-label">{{t "presupuesto.field.ingreso_total"}}</div>
+    <div class="card-value">{{.IngresoTotalDisplay}}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">{{t "presupuesto.field.total_asignado"}}</div>
+    <div class="card-value">{{.TotalAsignadoDisplay}}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">{{t "presupuesto.field.libre"}}</div>
+    <div class="card-value {{if lt .LibreValue 0}}over-budget{{end}}">{{.LibreDisplay}}</div>
+  </div>
+</div>
+
+{{if .Errors}}
+<ul class="errors">{{range .Errors}}<li>{{t .}}</li>{{end}}</ul>
+{{end}}
+
+{{if .Allocations}}
+<form method="post" action="/presupuesto" class="form-card" style="flex-direction: column; align-items: stretch;">
+  <input type="hidden" name="mes" value="{{.Month}}">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>{{t "presupuesto.field.categoria"}}</th>
+        <th>{{t "presupuesto.field.planeado"}}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .Allocations}}
+      <tr>
+        <td>{{.CategoryName}}</td>
+        <td>
+          <input type="text" name="monto_{{.CategoryID}}" value="{{.AmountDisplay}}">
+        </td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+  <div class="form-actions">
+    <button type="submit">{{t "common.save"}}</button>
+  </div>
+</form>
+
+<form method="post" action="/presupuesto/copiar" class="inline-form">
+  <input type="hidden" name="mes" value="{{.Month}}">
+  <button type="submit">{{t "presupuesto.action.copiar"}}</button>
+</form>
+{{else}}
+<p class="placeholder">{{t "presupuesto.empty"}}</p>
+{{end}}
+{{end}}

@@ -1,0 +1,246 @@
+{{define "content"}}
+<h1>{{t .TitleKey}}</h1>
+
+<div class="month-nav">
+  <a href="/gastos?mes={{.PrevMonth}}">{{t "gastos.month.prev"}}</a>
+  <form method="get" action="/gastos" class="inline-form">
+    <input type="month" name="mes" value="{{.Month}}">
+    <button type="submit">{{t "gastos.month.go"}}</button>
+  </form>
+  <a href="/gastos?mes={{.NextMonth}}">{{t "gastos.month.next"}}</a>
+</div>
+
+<h2>{{t "gastos.section.registrados"}}</h2>
+
+{{if .ExpenseErrors}}
+<ul class="errors">{{range .ExpenseErrors}}<li>{{t .}}</li>{{end}}</ul>
+{{end}}
+
+<form method="post" action="{{if .EditingExpense}}/gastos/{{.EditingExpense.ID}}/editar{{else}}/gastos{{end}}" class="form-card">
+  <input type="hidden" name="mes" value="{{.Month}}">
+  <div class="field">
+    <label for="exp-date">{{t "gastos.field.date"}}</label>
+    <input id="exp-date" type="date" name="date" value="{{if .EditingExpense}}{{.EditingExpense.Date}}{{end}}" required>
+  </div>
+  <div class="field">
+    <label for="exp-categoria">{{t "gastos.field.categoria"}}</label>
+    <select id="exp-categoria" name="categoria" required>
+      {{range .Categories}}
+      <option value="{{.ID}}" {{if $.EditingExpense}}{{if eq $.EditingExpense.CategoryID .ID}}selected{{end}}{{end}}>
+        {{if eq $.Lang "en"}}{{.NameEN}}{{else}}{{.NameES}}{{end}}
+      </option>
+      {{end}}
+    </select>
+  </div>
+  <div class="field">
+    <label for="exp-monto">{{t "gastos.field.monto"}}</label>
+    <input id="exp-monto" type="text" name="monto" value="{{if .EditingExpense}}{{.EditingExpense.AmountDisplay}}{{end}}" required>
+  </div>
+  <div class="field">
+    <label for="exp-descripcion">{{t "gastos.field.descripcion"}}</label>
+    <input id="exp-descripcion" type="text" name="descripcion" value="{{if .EditingExpense}}{{.EditingExpense.Description}}{{end}}" required>
+  </div>
+  <div class="field">
+    <label for="exp-deuda">{{t "gastos.field.deuda"}}</label>
+    <select id="exp-deuda" name="deuda">
+      <option value="">{{t "gastos.deuda.none"}}</option>
+      {{range .Debts}}
+      <option value="{{.ID}}" {{if $.EditingExpense}}{{if eq $.EditingExpense.DebtIDValue .ID}}selected{{end}}{{end}}>{{.Name}}</option>
+      {{end}}
+    </select>
+  </div>
+  <div class="field">
+    <label>{{t "gastos.field.estado"}}</label>
+    <label>
+      <input type="radio" name="estado" value="registrado" {{if .EditingExpense}}{{if eq .EditingExpense.TipoValue "registrado"}}checked{{end}}{{else}}checked{{end}}>
+      {{t "gastos.estado.registrado"}}
+    </label>
+    <label>
+      <input type="radio" name="estado" value="esperado" {{if .EditingExpense}}{{if eq .EditingExpense.TipoValue "esperado"}}checked{{end}}{{end}}>
+      {{t "gastos.estado.esperado"}}
+    </label>
+  </div>
+  <div class="form-actions">
+    <button type="submit">{{if .EditingExpense}}{{t "common.save"}}{{else}}{{t "common.add"}}{{end}}</button>
+    {{if .EditingExpense}}<a href="/gastos?mes={{$.Month}}">{{t "common.cancel"}}</a>{{end}}
+  </div>
+</form>
+
+<form method="get" action="/gastos" class="form-card">
+  <input type="hidden" name="mes" value="{{.Month}}">
+  <div class="field">
+    <label for="filter-categoria">{{t "gastos.field.categoria"}}</label>
+    <select id="filter-categoria" name="categoria">
+      <option value="">{{t "gastos.filter.categoria_all"}}</option>
+      {{range .Categories}}
+      <option value="{{.ID}}" {{if eq $.FilterCategoria (printf "%d" .ID)}}selected{{end}}>
+        {{if eq $.Lang "en"}}{{.NameEN}}{{else}}{{.NameES}}{{end}}
+      </option>
+      {{end}}
+    </select>
+  </div>
+  <div class="field">
+    <label for="filter-tipo">{{t "gastos.field.estado"}}</label>
+    <select id="filter-tipo" name="tipo">
+      <option value="">{{t "gastos.filter.tipo_all"}}</option>
+      <option value="programado" {{if eq .FilterTipo "programado"}}selected{{end}}>{{t "gastos.filter.tipo.programado"}}</option>
+      <option value="no_programado" {{if eq .FilterTipo "no_programado"}}selected{{end}}>{{t "gastos.filter.tipo.no_programado"}}</option>
+      <option value="esperado" {{if eq .FilterTipo "esperado"}}selected{{end}}>{{t "gastos.filter.tipo.esperado"}}</option>
+    </select>
+  </div>
+  <div class="form-actions">
+    <button type="submit">{{t "gastos.filter.submit"}}</button>
+  </div>
+</form>
+
+{{if .Expenses}}
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>{{t "gastos.field.date"}}</th>
+      <th>{{t "gastos.field.categoria"}}</th>
+      <th>{{t "gastos.field.descripcion"}}</th>
+      <th>{{t "gastos.field.monto"}}</th>
+      <th>{{t "gastos.field.deuda"}}</th>
+      <th>{{t "common.actions"}}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{range .Expenses}}
+    <tr>
+      <td>{{.Date}}</td>
+      <td>{{.CategoryName}}</td>
+      <td>{{.Description}}</td>
+      <td>{{.AmountDisplay}}</td>
+      <td>{{.DebtName}}</td>
+      <td class="row-actions">
+        <a href="/gastos/{{.ID}}/editar?mes={{$.Month}}">{{t "common.edit"}}</a>
+        <form method="post" action="/gastos/{{.ID}}/eliminar" class="inline-form">
+          <input type="hidden" name="mes" value="{{$.Month}}">
+          <button type="submit" data-confirm="{{t "common.confirm_delete"}}">{{t "common.delete"}}</button>
+        </form>
+      </td>
+    </tr>
+    {{end}}
+  </tbody>
+</table>
+{{else}}
+<p class="placeholder">{{t "gastos.empty.registrados"}}</p>
+{{end}}
+
+<h2>{{t "gastos.section.esperados"}}</h2>
+
+{{if .Expected}}
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>{{t "gastos.field.date"}}</th>
+      <th>{{t "gastos.field.categoria"}}</th>
+      <th>{{t "gastos.field.descripcion"}}</th>
+      <th>{{t "gastos.field.monto"}}</th>
+      <th>{{t "common.actions"}}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{range .Expected}}
+    <tr>
+      <td>{{.Date}}</td>
+      <td>{{.CategoryName}}</td>
+      <td>{{.Description}}</td>
+      <td>{{.AmountDisplay}}</td>
+      <td class="row-actions">
+        <a href="/gastos/{{.ID}}/editar?mes={{$.Month}}">{{t "common.edit"}}</a>
+        <form method="post" action="/gastos/{{.ID}}/eliminar" class="inline-form">
+          <input type="hidden" name="mes" value="{{$.Month}}">
+          <button type="submit" data-confirm="{{t "common.confirm_delete"}}">{{t "common.delete"}}</button>
+        </form>
+        <form method="post" action="/gastos/{{.ID}}/registrar" class="inline-form">
+          <input type="hidden" name="mes" value="{{$.Month}}">
+          <button type="submit" data-confirm="{{t "gastos.confirm_registrar" .AmountDisplay .Date}}">{{t "gastos.action.registrar"}}</button>
+        </form>
+      </td>
+    </tr>
+    {{end}}
+  </tbody>
+</table>
+{{else}}
+<p class="placeholder">{{t "gastos.empty.esperados"}}</p>
+{{end}}
+
+<h2>{{t "gastos.section.recurrentes"}}</h2>
+
+{{if .RecurringErrors}}
+<ul class="errors">{{range .RecurringErrors}}<li>{{t .}}</li>{{end}}</ul>
+{{end}}
+
+<form method="post" action="{{if .EditingRecurring}}/gastos/recurrentes/{{.EditingRecurring.ID}}/editar{{else}}/gastos/recurrentes{{end}}" class="form-card">
+  <input type="hidden" name="mes" value="{{.Month}}">
+  <div class="field">
+    <label for="rec-name">{{t "gastos.recurrente.field.name"}}</label>
+    <input id="rec-name" type="text" name="name" value="{{if .EditingRecurring}}{{.EditingRecurring.Name}}{{end}}" required>
+  </div>
+  <div class="field">
+    <label for="rec-categoria">{{t "gastos.field.categoria"}}</label>
+    <select id="rec-categoria" name="categoria" required>
+      {{range .Categories}}
+      <option value="{{.ID}}" {{if $.EditingRecurring}}{{if eq $.EditingRecurring.CategoryID .ID}}selected{{end}}{{end}}>
+        {{if eq $.Lang "en"}}{{.NameEN}}{{else}}{{.NameES}}{{end}}
+      </option>
+      {{end}}
+    </select>
+  </div>
+  <div class="field">
+    <label for="rec-monto">{{t "gastos.field.monto"}}</label>
+    <input id="rec-monto" type="text" name="monto" value="{{if .EditingRecurring}}{{.EditingRecurring.AmountDisplay}}{{end}}" required>
+  </div>
+  <div class="field">
+    <label for="rec-dia">{{t "gastos.recurrente.field.dia"}}</label>
+    <input id="rec-dia" type="number" name="dia" min="1" max="28" value="{{if .EditingRecurring}}{{.EditingRecurring.DayOfMonth}}{{end}}" required>
+  </div>
+  <div class="field checkbox">
+    <label>
+      <input type="checkbox" name="active" value="1" {{if .EditingRecurring}}{{if .EditingRecurring.Active}}checked{{end}}{{else}}checked{{end}}>
+      {{t "common.active"}}
+    </label>
+  </div>
+  <div class="form-actions">
+    <button type="submit">{{if .EditingRecurring}}{{t "common.save"}}{{else}}{{t "common.add"}}{{end}}</button>
+    {{if .EditingRecurring}}<a href="/gastos?mes={{$.Month}}">{{t "common.cancel"}}</a>{{end}}
+  </div>
+</form>
+
+{{if .Recurring}}
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>{{t "gastos.recurrente.field.name"}}</th>
+      <th>{{t "gastos.field.categoria"}}</th>
+      <th>{{t "gastos.field.monto"}}</th>
+      <th>{{t "gastos.recurrente.field.dia"}}</th>
+      <th>{{t "common.active"}}</th>
+      <th>{{t "common.actions"}}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{range .Recurring}}
+    <tr>
+      <td>{{.Name}}</td>
+      <td>{{.CategoryName}}</td>
+      <td>{{.AmountDisplay}}</td>
+      <td>{{.DayOfMonth}}</td>
+      <td>{{if .Active}}{{t "common.yes"}}{{else}}{{t "common.no"}}{{end}}</td>
+      <td class="row-actions">
+        <a href="/gastos/recurrentes/{{.ID}}/editar?mes={{$.Month}}">{{t "common.edit"}}</a>
+        <form method="post" action="/gastos/recurrentes/{{.ID}}/eliminar" class="inline-form">
+          <input type="hidden" name="mes" value="{{$.Month}}">
+          <button type="submit" data-confirm="{{t "common.confirm_delete"}}">{{t "common.delete"}}</button>
+        </form>
+      </td>
+    </tr>
+    {{end}}
+  </tbody>
+</table>
+{{else}}
+<p class="placeholder">{{t "gastos.empty.recurrentes"}}</p>
+{{end}}
+{{end}}

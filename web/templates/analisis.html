@@ -1,0 +1,41 @@
+{{define "content"}}
+<h1>{{t .TitleKey}}</h1>
+
+<form method="get" action="/analisis" class="form-card">
+  <div class="field">
+    <label for="desde">{{t "analisis.field.desde"}}</label>
+    <input id="desde" type="month" name="desde" value="{{.FromMonth}}">
+  </div>
+  <div class="field">
+    <label for="hasta">{{t "analisis.field.hasta"}}</label>
+    <input id="hasta" type="month" name="hasta" value="{{.ToMonth}}">
+  </div>
+  <div class="form-actions">
+    <button type="submit">{{t "gastos.month.go"}}</button>
+  </div>
+</form>
+
+<div class="prompt-package">
+  <h2>{{t "analisis.paquete.alivio_deuda"}}</h2>
+  <textarea id="pkg-alivio" readonly rows="14">{{.AlivioDeuda}}</textarea>
+  <button data-copy-target="#pkg-alivio">{{t "analisis.copiar"}}</button>
+</div>
+
+<div class="prompt-package">
+  <h2>{{t "analisis.paquete.plan_mensual"}}</h2>
+  <textarea id="pkg-plan" readonly rows="14">{{.PlanMensual}}</textarea>
+  <button data-copy-target="#pkg-plan">{{t "analisis.copiar"}}</button>
+</div>
+
+<div class="prompt-package">
+  <h2>{{t "analisis.paquete.areas_problema"}}</h2>
+  <textarea id="pkg-areas" readonly rows="14">{{.AreasProblema}}</textarea>
+  <button data-copy-target="#pkg-areas">{{t "analisis.copiar"}}</button>
+</div>
+
+<div class="prompt-package">
+  <h2>{{t "analisis.paquete.estabilidad"}}</h2>
+  <textarea id="pkg-estabilidad" readonly rows="14">{{.Estabilidad}}</textarea>
+  <button data-copy-target="#pkg-estabilidad">{{t "analisis.copiar"}}</button>
+</div>
+{{end}}

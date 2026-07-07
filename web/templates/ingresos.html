@@ -1,0 +1,73 @@
+{{define "content"}}
+<h1>{{t .TitleKey}}</h1>
+
+{{if .Errors}}
+<ul class="errors">{{range .Errors}}<li>{{t .}}</li>{{end}}</ul>
+{{end}}
+
+<form method="post" action="{{if .Editing}}/ingresos/{{.Editing.ID}}/editar{{else}}/ingresos{{end}}" class="form-card">
+  <div class="field">
+    <label for="name">{{t "ingresos.field.name"}}</label>
+    <input id="name" type="text" name="name" value="{{if .Editing}}{{.Editing.Name}}{{end}}" required>
+  </div>
+  <div class="field">
+    <label for="amount">{{t "ingresos.field.amount"}}</label>
+    <input id="amount" type="text" name="amount" value="{{if .Editing}}{{.Editing.AmountDisplay}}{{end}}" required>
+  </div>
+  <div class="field">
+    <label for="recurrence">{{t "ingresos.field.recurrence"}}</label>
+    <select id="recurrence" name="recurrence">
+      <option value="mensual" {{if .Editing}}{{if eq .Editing.Recurrence "mensual"}}selected{{end}}{{end}}>{{t "ingresos.recurrence.mensual"}}</option>
+      <option value="unico" {{if .Editing}}{{if eq .Editing.Recurrence "unico"}}selected{{end}}{{end}}>{{t "ingresos.recurrence.unico"}}</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="month">{{t "ingresos.field.month"}}</label>
+    <input id="month" type="month" name="month" value="{{if .Editing}}{{.Editing.Month}}{{end}}">
+  </div>
+  <div class="field checkbox">
+    <label>
+      <input type="checkbox" name="active" value="1" {{if .Editing}}{{if .Editing.Active}}checked{{end}}{{else}}checked{{end}}>
+      {{t "common.active"}}
+    </label>
+  </div>
+  <div class="form-actions">
+    <button type="submit">{{if .Editing}}{{t "common.save"}}{{else}}{{t "common.add"}}{{end}}</button>
+    {{if .Editing}}<a href="/ingresos">{{t "common.cancel"}}</a>{{end}}
+  </div>
+</form>
+
+{{if .Sources}}
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>{{t "ingresos.field.name"}}</th>
+      <th>{{t "ingresos.field.amount"}}</th>
+      <th>{{t "ingresos.field.recurrence"}}</th>
+      <th>{{t "ingresos.field.month"}}</th>
+      <th>{{t "common.active"}}</th>
+      <th>{{t "common.actions"}}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{range .Sources}}
+    <tr>
+      <td>{{.Name}}</td>
+      <td>{{.AmountDisplay}}</td>
+      <td>{{if eq .Recurrence "mensual"}}{{t "ingresos.recurrence.mensual"}}{{else}}{{t "ingresos.recurrence.unico"}}{{end}}</td>
+      <td>{{.Month}}</td>
+      <td>{{if .Active}}{{t "common.yes"}}{{else}}{{t "common.no"}}{{end}}</td>
+      <td class="row-actions">
+        <a href="/ingresos/{{.ID}}/editar">{{t "common.edit"}}</a>
+        <form method="post" action="/ingresos/{{.ID}}/eliminar" class="inline-form">
+          <button type="submit" data-confirm="{{t "common.confirm_delete"}}">{{t "common.delete"}}</button>
+        </form>
+      </td>
+    </tr>
+    {{end}}
+  </tbody>
+</table>
+{{else}}
+<p class="placeholder">{{t "ingresos.empty"}}</p>
+{{end}}
+{{end}}

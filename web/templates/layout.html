@@ -1,0 +1,38 @@
+{{define "layout"}}
+<!doctype html>
+<html lang="{{.Lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cartera — {{t .TitleKey}}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">Cartera</div>
+      <form class="lang-toggle" method="post" action="/config/idioma">
+        <button type="submit" name="lang" value="es" class="{{if eq .Lang "es"}}active{{end}}">ES</button>
+        <button type="submit" name="lang" value="en" class="{{if eq .Lang "en"}}active{{end}}">EN</button>
+      </form>
+    </header>
+    <div class="app-body">
+      <nav class="app-nav">
+        <a href="/" class="{{if eq .Active "panel"}}active{{end}}">{{t "nav.panel"}}</a>
+        <a href="/presupuesto" class="{{if eq .Active "presupuesto"}}active{{end}}">{{t "nav.presupuesto"}}</a>
+        <a href="/gastos" class="{{if eq .Active "gastos"}}active{{end}}">{{t "nav.gastos"}}</a>
+        <a href="/deudas" class="{{if eq .Active "deudas"}}active{{end}}">{{t "nav.deudas"}}</a>
+        <a href="/ingresos" class="{{if eq .Active "ingresos"}}active{{end}}">{{t "nav.ingresos"}}</a>
+        <a href="/analisis" class="{{if eq .Active "analisis"}}active{{end}}">{{t "nav.analisis"}}</a>
+        <a href="/estabilidad" class="{{if eq .Active "estabilidad"}}active{{end}}">{{t "nav.estabilidad"}}</a>
+        <a href="/config" class="{{if eq .Active "config"}}active{{end}}">{{t "nav.config"}}</a>
+      </nav>
+      <main class="app-content">
+        {{template "content" .}}
+      </main>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
+{{end}}

@@ -1,0 +1,136 @@
+{{define "content"}}
+<h1>{{t .TitleKey}}</h1>
+
+<div class="cards">
+  <div class="card">
+    <div class="card-label">{{t "deudas.totals.balance"}}</div>
+    <div class="card-value">{{.TotalBalanceDisplay}}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">{{t "deudas.totals.min_payment"}}</div>
+    <div class="card-value">{{.TotalMinPaymentDisplay}}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">{{t "deudas.totals.apr_avg"}}</div>
+    <div class="card-value">{{.AvgAPRDisplay}}</div>
+  </div>
+</div>
+
+{{if .Errors}}
+<ul class="errors">{{range .Errors}}<li>{{t .}}</li>{{end}}</ul>
+{{end}}
+
+<form method="post" action="{{if .Editing}}/deudas/{{.Editing.ID}}/editar{{else}}/deudas{{end}}" class="form-card">
+  <div class="field">
+    <label for="name">{{t "deudas.field.name"}}</label>
+    <input id="name" type="text" name="name" value="{{if .Editing}}{{.Editing.Name}}{{end}}" required>
+  </div>
+  <div class="field">
+    <label for="balance">{{t "deudas.field.balance"}}</label>
+    <input id="balance" type="text" name="balance" value="{{if .Editing}}{{.Editing.BalanceDisplay}}{{end}}" required>
+  </div>
+  <div class="field">
+    <label for="apr">{{t "deudas.field.apr"}}</label>
+    <input id="apr" type="text" name="apr" value="{{if .Editing}}{{.Editing.APRDisplay}}{{end}}" required>
+  </div>
+  <div class="field">
+    <label for="min_payment">{{t "deudas.field.min_payment"}}</label>
+    <input id="min_payment" type="text" name="min_payment" value="{{if .Editing}}{{.Editing.MinPaymentDisplay}}{{end}}" required>
+  </div>
+  <div class="field">
+    <label for="notes">{{t "deudas.field.notes"}}</label>
+    <input id="notes" type="text" name="notes" value="{{if .Editing}}{{.Editing.Notes}}{{end}}">
+  </div>
+  <div class="field checkbox">
+    <label>
+      <input type="checkbox" name="active" value="1" {{if .Editing}}{{if .Editing.Active}}checked{{end}}{{else}}checked{{end}}>
+      {{t "common.active"}}
+    </label>
+  </div>
+  <div class="form-actions">
+    <button type="submit">{{if .Editing}}{{t "common.save"}}{{else}}{{t "common.add"}}{{end}}</button>
+    {{if .Editing}}<a href="/deudas">{{t "common.cancel"}}</a>{{end}}
+  </div>
+</form>
+
+{{if .Debts}}
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>{{t "deudas.field.name"}}</th>
+      <th>{{t "deudas.field.balance"}}</th>
+      <th>{{t "deudas.field.apr"}}</th>
+      <th>{{t "deudas.field.min_payment"}}</th>
+      <th>{{t "deudas.field.notes"}}</th>
+      <th>{{t "common.active"}}</th>
+      <th>{{t "common.actions"}}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{range .Debts}}
+    <tr>
+      <td>{{.Name}}</td>
+      <td>{{.BalanceDisplay}}</td>
+      <td>{{.APRDisplay}}</td>
+      <td>{{.MinPaymentDisplay}}</td>
+      <td>{{.Notes}}</td>
+      <td>{{if .Active}}{{t "common.yes"}}{{else}}{{t "common.no"}}{{end}}</td>
+      <td class="row-actions">
+        <a href="/deudas/{{.ID}}/editar">{{t "common.edit"}}</a>
+        <form method="post" action="/deudas/{{.ID}}/eliminar" class="inline-form">
+          <button type="submit" data-confirm="{{t "common.confirm_delete"}}">{{t "common.delete"}}</button>
+        </form>
+      </td>
+    </tr>
+    {{end}}
+  </tbody>
+</table>
+
+<h2>{{t "deudas.simulador.title"}}</h2>
+
+{{if .SimulatorErrors}}
+<ul class="errors">{{range .SimulatorErrors}}<li>{{t .}}</li>{{end}}</ul>
+{{end}}
+
+<form method="get" action="/deudas" class="form-card">
+  <div class="field">
+    <label for="extra">{{t "deudas.simulador.extra"}}</label>
+    <input id="extra" type="text" name="extra" value="{{.ExtraDisplay}}">
+  </div>
+  <div class="form-actions">
+    <button type="submit">{{t "deudas.simulador.calcular"}}</button>
+  </div>
+</form>
+
+{{if or .Snowball .Avalanche}}
+<div class="cards">
+  <div class="card">
+    <div class="card-label">{{t "deudas.simulador.snowball"}}</div>
+    {{if .Snowball.Converges}}
+    <div class="card-value">{{.Snowball.MonthsDisplay}} {{t "deudas.simulador.meses"}}</div>
+    <div class="card-sub">{{t "deudas.simulador.interes_total"}}: {{.Snowball.TotalInterestDisplay}}</div>
+    <ol class="payoff-order">
+      {{range .Snowball.Order}}<li>{{.}}</li>{{end}}
+    </ol>
+    {{else}}
+    <p class="placeholder">{{t "deudas.simulador.no_converge"}}</p>
+    {{end}}
+  </div>
+  <div class="card">
+    <div class="card-label">{{t "deudas.simulador.avalanche"}}</div>
+    {{if .Avalanche.Converges}}
+    <div class="card-value">{{.Avalanche.MonthsDisplay}} {{t "deudas.simulador.meses"}}</div>
+    <div class="card-sub">{{t "deudas.simulador.interes_total"}}: {{.Avalanche.TotalInterestDisplay}}</div>
+    <ol class="payoff-order">
+      {{range .Avalanche.Order}}<li>{{.}}</li>{{end}}
+    </ol>
+    {{else}}
+    <p class="placeholder">{{t "deudas.simulador.no_converge"}}</p>
+    {{end}}
+  </div>
+</div>
+{{end}}
+{{else}}
+<p class="placeholder">{{t "deudas.empty"}}</p>
+{{end}}
+{{end}}

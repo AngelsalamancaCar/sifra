@@ -1,0 +1,68 @@
+{{define "content"}}
+<h1>{{t .TitleKey}}</h1>
+
+<h2>{{t "config.section.categorias"}}</h2>
+
+{{if .Errors}}
+<ul class="errors">{{range .Errors}}<li>{{t .}}</li>{{end}}</ul>
+{{end}}
+
+<form method="post" action="{{if .Editing}}/config/{{.Editing.ID}}/editar{{else}}/config{{end}}" class="form-card">
+  <div class="field">
+    <label for="name_es">{{t "config.field.name_es"}}</label>
+    <input id="name_es" type="text" name="name_es" value="{{if .Editing}}{{.Editing.NameES}}{{end}}" required>
+  </div>
+  <div class="field">
+    <label for="name_en">{{t "config.field.name_en"}}</label>
+    <input id="name_en" type="text" name="name_en" value="{{if .Editing}}{{.Editing.NameEN}}{{end}}" required>
+  </div>
+  <div class="field">
+    <label for="bucket">{{t "config.field.bucket"}}</label>
+    <select id="bucket" name="bucket">
+      <option value="esencial" {{if .Editing}}{{if eq .Editing.Bucket "esencial"}}selected{{end}}{{end}}>{{t "config.bucket.esencial"}}</option>
+      <option value="discrecional" {{if .Editing}}{{if eq .Editing.Bucket "discrecional"}}selected{{end}}{{end}}>{{t "config.bucket.discrecional"}}</option>
+      <option value="ahorro" {{if .Editing}}{{if eq .Editing.Bucket "ahorro"}}selected{{end}}{{end}}>{{t "config.bucket.ahorro"}}</option>
+      <option value="deuda" {{if .Editing}}{{if eq .Editing.Bucket "deuda"}}selected{{end}}{{end}}>{{t "config.bucket.deuda"}}</option>
+    </select>
+  </div>
+  <div class="field checkbox">
+    <label>
+      <input type="checkbox" name="archived" value="1" {{if .Editing}}{{if .Editing.Archived}}checked{{end}}{{end}}>
+      {{t "config.field.archived"}}
+    </label>
+  </div>
+  <div class="form-actions">
+    <button type="submit">{{if .Editing}}{{t "common.save"}}{{else}}{{t "common.add"}}{{end}}</button>
+    {{if .Editing}}<a href="/config">{{t "common.cancel"}}</a>{{end}}
+  </div>
+</form>
+
+{{if .Categories}}
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>{{t "config.field.name_es"}}</th>
+      <th>{{t "config.field.name_en"}}</th>
+      <th>{{t "config.field.bucket"}}</th>
+      <th>{{t "config.field.archived"}}</th>
+      <th>{{t "common.actions"}}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{range .Categories}}
+    <tr>
+      <td>{{.NameES}}</td>
+      <td>{{.NameEN}}</td>
+      <td>{{t (printf "config.bucket.%s" .Bucket)}}</td>
+      <td>{{if .Archived}}{{t "common.yes"}}{{else}}{{t "common.no"}}{{end}}</td>
+      <td class="row-actions">
+        <a href="/config/{{.ID}}/editar">{{t "common.edit"}}</a>
+      </td>
+    </tr>
+    {{end}}
+  </tbody>
+</table>
+{{else}}
+<p class="placeholder">{{t "config.empty"}}</p>
+{{end}}
+{{end}}

@@ -1,0 +1,19 @@
+{{define "content"}}
+<h1>{{t .TitleKey}}</h1>
+
+<div class="suggestions">
+  {{range .Suggestions}}
+  <div class="card suggestion severity-{{.Severity}}">
+    <span class="severity-chip chip-{{.Severity}}">{{t (printf "advice.severity.%s" .Severity)}}</span>
+    <div class="suggestion-message">{{.Message}}</div>
+    {{if .Why}}<div class="suggestion-why">{{.Why}}</div>{{end}}
+  </div>
+  {{end}}
+</div>
+
+<div class="prompt-package">
+  <h2>{{t "analisis.paquete.estabilidad"}}</h2>
+  <textarea id="pkg-estabilidad" readonly rows="14">{{.Paquete}}</textarea>
+  <button data-copy-target="#pkg-estabilidad">{{t "analisis.copiar"}}</button>
+</div>
+{{end}}
