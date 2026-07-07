@@ -5,7 +5,7 @@ Planificador de presupuesto mensual local, en el navegador, respaldado por SQLit
 ## Compilar
 
 ```
-go build -o cartera.exe ./cmd/cartera
+go build -o cartera.exe ./cmd/sifra
 ```
 
 Requiere Go 1.22+. No hay dependencias de CGO ni de un toolchain de C — el driver de SQLite (`modernc.org/sqlite`) es Go puro.
@@ -47,7 +47,7 @@ go test ./...
 
 ## Estructura
 
-- `cmd/cartera` — punto de entrada (flags, arranque del servidor, apertura del navegador).
+- `cmd/sifra` — punto de entrada (flags, arranque del servidor, apertura del navegador).
 - `internal/db` — esquema, migraciones, semillas y consultas.
 - `internal/model` — structs de dominio y formato de moneda (MXN).
 - `internal/budget` — cálculo puro del resumen mensual (comprometido, libre, carga de deuda).
