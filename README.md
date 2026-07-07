@@ -1,6 +1,6 @@
-# Cartera
+# Sifra
 
-Planificador de presupuesto mensual local, en el navegador, respaldado por SQLite. Sin llamadas a APIs de IA: la app genera paquetes de prompt en Markdown que puedes copiar y pegar a un agente de tu elección.
+Planificador de presupuesto mensual local, en el navegador, respaldado por SQLite. El nombre viene de *ṣifr* —el cero árabe, raíz de «cifra»—: tus cifras, en orden y en privado. Sin llamadas a APIs de IA: la app genera paquetes de prompt en Markdown que puedes copiar y pegar a un agente de tu elección.
 
 ## Compilar
 

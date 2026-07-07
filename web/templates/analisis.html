@@ -18,24 +18,24 @@
 <div class="prompt-package">
   <h2>{{t "analisis.paquete.alivio_deuda"}}</h2>
   <textarea id="pkg-alivio" readonly rows="14">{{.AlivioDeuda}}</textarea>
-  <button data-copy-target="#pkg-alivio">{{t "analisis.copiar"}}</button>
+  <button data-copy-target="#pkg-alivio" data-copied-label="{{t "analisis.copiado"}}">{{t "analisis.copiar"}}</button>
 </div>
 
 <div class="prompt-package">
   <h2>{{t "analisis.paquete.plan_mensual"}}</h2>
   <textarea id="pkg-plan" readonly rows="14">{{.PlanMensual}}</textarea>
-  <button data-copy-target="#pkg-plan">{{t "analisis.copiar"}}</button>
+  <button data-copy-target="#pkg-plan" data-copied-label="{{t "analisis.copiado"}}">{{t "analisis.copiar"}}</button>
 </div>
 
 <div class="prompt-package">
   <h2>{{t "analisis.paquete.areas_problema"}}</h2>
   <textarea id="pkg-areas" readonly rows="14">{{.AreasProblema}}</textarea>
-  <button data-copy-target="#pkg-areas">{{t "analisis.copiar"}}</button>
+  <button data-copy-target="#pkg-areas" data-copied-label="{{t "analisis.copiado"}}">{{t "analisis.copiar"}}</button>
 </div>
 
 <div class="prompt-package">
   <h2>{{t "analisis.paquete.estabilidad"}}</h2>
   <textarea id="pkg-estabilidad" readonly rows="14">{{.Estabilidad}}</textarea>
-  <button data-copy-target="#pkg-estabilidad">{{t "analisis.copiar"}}</button>
+  <button data-copy-target="#pkg-estabilidad" data-copied-label="{{t "analisis.copiado"}}">{{t "analisis.copiar"}}</button>
 </div>
 {{end}}

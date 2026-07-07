@@ -1,6 +1,8 @@
 package i18n
 
 var enCatalog = map[string]string{
+	"brand.tagline": "Your numbers, in order",
+
 	"nav.panel":       "Dashboard",
 	"nav.presupuesto": "Budget",
 	"nav.gastos":      "Expenses",
@@ -58,6 +60,7 @@ var enCatalog = map[string]string{
 	"analisis.field.desde":            "From",
 	"analisis.field.hasta":            "To",
 	"analisis.copiar":                 "Copy",
+	"analisis.copiado":                "Copied ✓",
 	"analisis.paquete.alivio_deuda":   "Debt relief",
 	"analisis.paquete.plan_mensual":   "Monthly plan",
 	"analisis.paquete.areas_problema": "Problem areas",

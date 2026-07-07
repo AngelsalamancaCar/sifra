@@ -30,7 +30,7 @@
 {{end}}
 
 {{if .Allocations}}
-<form method="post" action="/presupuesto" class="form-card" style="flex-direction: column; align-items: stretch;">
+<form method="post" action="/presupuesto" class="form-card form-card--stack">
   <input type="hidden" name="mes" value="{{.Month}}">
   <table class="data-table">
     <thead>
@@ -57,7 +57,7 @@
 
 <form method="post" action="/presupuesto/copiar" class="inline-form">
   <input type="hidden" name="mes" value="{{.Month}}">
-  <button type="submit">{{t "presupuesto.action.copiar"}}</button>
+  <button type="submit" class="btn-secondary">{{t "presupuesto.action.copiar"}}</button>
 </form>
 {{else}}
 <p class="placeholder">{{t "presupuesto.empty"}}</p>

@@ -1,4 +1,4 @@
-// Package web embeds Cartera's server-rendered templates and static assets.
+// Package web embeds Sifra's server-rendered templates and static assets.
 package web
 
 import "embed"

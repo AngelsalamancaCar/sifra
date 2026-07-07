@@ -156,7 +156,7 @@
         </form>
         <form method="post" action="/gastos/{{.ID}}/registrar" class="inline-form">
           <input type="hidden" name="mes" value="{{$.Month}}">
-          <button type="submit" data-confirm="{{t "gastos.confirm_registrar" .AmountDisplay .Date}}">{{t "gastos.action.registrar"}}</button>
+          <button type="submit" class="action-positive" data-confirm="{{t "gastos.confirm_registrar" .AmountDisplay .Date}}">{{t "gastos.action.registrar"}}</button>
         </form>
       </td>
     </tr>
